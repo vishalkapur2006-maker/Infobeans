@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoBeans Technologies Limited - Investment Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f5f7fa; color: #1e293b; font-family: 'Inter', sans-serif; }
+        .report-banner { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); margin-bottom: 2rem; }
+        .report-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .metric-box { background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px; text-align: center; }
+        .metric-label { font-size: 0.75rem; opacity: 0.9; margin-bottom: 0.5rem; }
+        .metric-value { font-size: 1.5rem; font-weight: 700; }
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: white; border-radius: 12px; padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+        .card-title { font-size: 1.1rem; font-weight: 600; color: #7c3aed; margin-bottom: 0.5rem; }
+        .card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1000; overflow-y: auto; padding: 2rem 0; }
+        .modal-overlay.active { display: flex; justify-content: center; align-items: flex-start; }
+        .modal-content { background: white; border-radius: 12px; padding: 2rem; max-width: 900px; width: 90%; position: relative; margin-top: 2rem; margin-bottom: 2rem; }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; font-size: 2rem; cursor: pointer; color: #666; line-height: 1; }
+        .modal-section-title { font-size: 1.5rem; font-weight: 700; color: #7c3aed; margin-bottom: 1rem; margin-top: 1rem; }
+        .sources-section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <div class="report-banner">
+            <div class="report-title">InfoBeans Technologies Limited</div>
+            <p style="opacity: 0.9;">NSE: INFOBEAN | Niche IT Services, Digital Transformation, AI/Automation Leader</p>
+            <p style="opacity: 0.8; font-size: 0.9rem;">Investment Analysis Report | Date: 6-December-2025</p>
+            <div class="metrics-grid">
+                <div class="metric-box"><div class="metric-label">Current Price</div><div class="metric-value">₹644</div></div>
+                <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-value">₹1,741 Cr</div></div>
+                <div class="metric-box"><div class="metric-label">P/E Ratio</div><div class="metric-value">37.4x</div></div>
+                <div class="metric-box"><div class="metric-label">Q2 Revenue</div><div class="metric-value">₹125.4 Cr</div></div>
+                <div class="metric-box"><div class="metric-label">Revenue Growth</div><div class="metric-value">27.6% YoY</div></div>
+                <div class="metric-box"><div class="metric-label">EBITDA Margin</div><div class="metric-value">25.0%</div></div>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="card" onclick="openModal('modal1')"><div class="card-icon">💻</div><div class="card-title">Sector & Ecosystem</div><p class="text-sm text-gray-600">Niche IT services, digital transformation boom</p></div>
+            <div class="card" onclick="openModal('modal2')"><div class="card-icon">🏢</div><div class="card-title">Company Overview</div><p class="text-sm text-gray-600">Founded 2000, 1,450+ employees, global presence</p></div>
+            <div class="card" onclick="openModal('modal3')"><div class="card-icon">🚀</div><div class="card-title">MACHINE Analysis</div><p class="text-sm text-gray-600">High-margin niche player, 30% CAGR growth</p></div>
+            <div class="card" onclick="openModal('modal4')"><div class="card-icon">📊</div><div class="card-title">Four Cylinder Summary</div><p class="text-sm text-gray-600">Revenue, Margin, Growth, New verticals</p></div>
+            <div class="card" onclick="openModal('modal5')"><div class="card-icon">🎯</div><div class="card-title">Peer Comparison</div><p class="text-sm text-gray-600">vs TCS, Infosys, HCLTech, small-cap IT</p></div>
+            <div class="card" onclick="openModal('modal6')"><div class="card-icon">💰</div><div class="card-title">Financial Performance</div><p class="text-sm text-gray-600">Q2 FY26: Profit +78%, Revenue +27.6%</p></div>
+            <div class="card" onclick="openModal('modal7')"><div class="card-icon">🔧</div><div class="card-title">Business Segments Detailed</div><p class="text-sm text-gray-600">Digital Transformation, Product Engineering</p></div>
+            <div class="card" onclick="openModal('modal8')"><div class="card-icon">📈</div><div class="card-title">Technical Analysis</div><p class="text-sm text-gray-600">52W High ₹680, 10% rally post-Q2</p></div>
+            <div class="card" onclick="openModal('modal9')"><div class="card-icon">📰</div><div class="card-title">News & Catalysts</div><p class="text-sm text-gray-600">Green IT Park, Ecoplex subsidiary, ESOP</p></div>
+            <div class="card" onclick="openModal('modal10')"><div class="card-icon">🎤</div><div class="card-title">Conference Call Insights</div><p class="text-sm text-gray-600">AI automation, ServiceNow, client expansion</p></div>
+            <div class="card" onclick="openModal('modal11')"><div class="card-icon">🔍</div><div class="card-title">Forensic Analysis</div><p class="text-sm text-gray-600">Risk 3/10 - Quality small-cap performer</p></div>
+            <div class="card" onclick="openModal('modal12')"><div class="card-icon">💎</div><div class="card-title">Valuation & Recommendation</div><p class="text-sm text-gray-600">HOLD/BUY on dips | Target ₹750-850 | 16-32% upside</p></div>
+        </div>
+
+        <!-- MODAL 1: Sector Analysis -->
+        <div id="modal1" class="modal-overlay" onclick="if(event.target===this)closeModal('modal1')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal1')">&times;</span>
+                <h2 class="modal-section-title">💻 Sector, Value Chain & Ecosystem</h2>
+                <h3 class="font-bold text-lg mt-4">India IT Services Market Overview</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Market Size:</strong> $250+ Bn global IT services market, India 16% share</li>
+                    <li><strong>Growth Rate:</strong> 8-10% CAGR globally, 15-18% for India-focused providers</li>
+                    <li><strong>Key Segments:</strong> Digital transformation (35%), Cloud services (25%), Automation/AI (20%), Legacy modernization (20%)</li>
+                    <li><strong>Market Dynamics:</strong> Enterprise digital spend accelerating, AI/ML adoption driving automation demand</li>
+                    <li><strong>Niche Opportunity:</strong> Small-cap IT services with 20%+ growth, high margins (25%+) significantly outperforming peers</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Digital Transformation & Automation Boom</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Market Drivers:</strong> Cloud migration (70% enterprises), AI/ML integration (50% planning), legacy modernization (60% target)</li>
+                    <li><strong>Enterprise Spend:</strong> Digital transformation budgets +12% YoY, automation tooling +15% YoY</li>
+                    <li><strong>Niche Advantage:</strong> Smaller, agile IT players better positioned for rapid deployment vs large consulting firms</li>
+                    <li><strong>ServiceNow Ecosystem:</strong> 15,000+ ServiceNow partnerships globally, high-margin customization work</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">InfoBeans Competitive Positioning</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Niche Leader:</strong> Deep expertise in Digital Transformation + Product Engineering (uncommon combination)</li>
+                    <li><strong>Margin Advantage:</strong> 25% EBITDA margin vs TCS 24%, Infosys 21%, Wipro 18%</li>
+                    <li><strong>Growth Profile:</strong> 27.6% revenue growth vs peers 2-8% (despite larger scale)</li>
+                    <li><strong>Client Base:</strong> 70% US revenue, 1,450+ employees, 4 delivery centers in India</li>
+                    <li><strong>Scale:</strong> ₹500 Cr annual revenue run-rate (vs TCS ₹2.48 Tn, Infosys ₹1.58 Tn) = niche positioning, less mature</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 earnings, Gartner IT market reports</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 2: Company Overview -->
+        <div id="modal2" class="modal-overlay" onclick="if(event.target===this)closeModal('modal2')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal2')">&times;</span>
+                <h2 class="modal-section-title">🏢 Company Overview</h2>
+                <h3 class="font-bold text-lg mt-4">InfoBeans Technologies Profile</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Founded:</strong> 2000 | <strong>Listed:</strong> 2018 (NSE/BSE)</li>
+                    <li><strong>Business:</strong> IT services (Digital Transformation & Product Engineering)</li>
+                    <li><strong>Market Cap:</strong> ₹1,741 Cr | <strong>Float:</strong> ~60-70%</li>
+                    <li><strong>Employees:</strong> 1,450+ across 4 Indian cities + US, Europe presence</li>
+                    <li><strong>HQ:</strong> Indore, India</li>
+                    <li><strong>Q2 FY26 Revenue:</strong> ₹125.4 Cr standalone (+27.6% YoY)</li>
+                    <li><strong>Annualized Run-Rate:</strong> ~₹500 Cr</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Service Portfolio</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                    <div style="background: #E9D5FF; padding: 0.75rem; border-radius: 6px;"><p class="font-semibold text-sm">Digital Transformation (60% revenue)</p><p class="text-xs mt-1">• Enterprise process automation</p><p class="text-xs">• Cloud migration & modernization</p><p class="text-xs">• AI/ML implementation</p><p class="text-xs">• ServiceNow consulting</p></div>
+                    <div style="background: #DDD6FE; padding: 0.75rem; border-radius: 6px;"><p class="font-semibold text-sm">Product Engineering (40% revenue)</p><p class="text-xs mt-1">• SaaS product development</p><p class="text-xs">• Design & UX services</p><p class="text-xs">• Salesforce consulting</p><p class="text-xs">• DevOps & managed services</p></div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Q2 FY26 Highlights</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Standalone Revenue:</strong> ₹125.4 Cr (+27.6% YoY, +12.1% QoQ)</li>
+                    <li><strong>Operating Profit (PBDIT):</strong> ₹31.4 Cr (24.99% margin - highest on record)</li>
+                    <li><strong>PAT:</strong> ₹22.6 Cr (+78.6% YoY on consolidated basis)</li>
+                    <li><strong>H1 FY26 Revenue:</strong> ₹237.3 Cr (+21.4% YoY)</li>
+                    <li><strong>H1 FY26 PAT:</strong> ₹45.9 Cr (+126.8% YoY)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 results, company website</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: MACHINE Analysis -->
+        <div id="modal3" class="modal-overlay" onclick="if(event.target===this)closeModal('modal3')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal3')">&times;</span>
+                <h2 class="modal-section-title">🚀 MACHINE Framework Analysis</h2>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-purple-700">M - Mega Tailwinds</h3><p class="text-sm mt-1">Digital transformation acceleration (enterprise spend +12% YoY), AI/ML adoption (50% enterprises planning), Cloud migration wave (70% moving to cloud), automation demand surge (RPA, low-code platforms), legacy modernization cycle = 3-4 year growth runway</p></div>
+                <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-indigo-700">A - Action/Stock Movement</h3><p class="text-sm mt-1">Stock ₹644, rallied 10% post-Q2 (Oct 29: ₹640 → 644). 52W high ₹680. Market rewarding strong execution, 27.6% growth, margin expansion. Market cap ₹1,741 Cr. Institutional interest building</p></div>
+                <div style="background: #C7D2FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-blue-700">C - Competitive Moat</h3><ul class="text-sm mt-1 space-y-1"><li>✓ Unique niche: Digital Transformation + Product Engineering (rare combination)</li><li>✓ Deep ServiceNow expertise (high-margin work)</li><li>✓ Sticky US client base (70% revenue, repeat business)</li><li>✓ 25% EBITDA margin (highest among peers)</li><li>✓ Agility vs large consultancies (faster project execution)</li></ul></div>
+                <div style="background: #F3E8FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-purple-700">H - High Returns on Capital</h3><p class="text-sm mt-1">25% EBITDA margin (best-in-class), PAT margins 18% (industry leading), asset-light services model (no heavy capex), strong FCF generation, RoE likely 20%+</p></div>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-purple-700">I - Improvement Trends</h3><p class="text-sm mt-1">Q2: Revenue +27.6%, PAT +78.6%, Operating margin +556 bps. 7 consecutive quarters of sequential revenue growth. Profit growing faster than revenue (leverage). 5 straight quarters of profit growth</p></div>
+                <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-indigo-700">N - New Initiatives</h3><p class="text-sm mt-1">Ecoplex Infra subsidiary (Green IT Park development), ESOP expansion (employee retention), new ServiceNow partnerships (high-margin work), AI-automation portfolio growth, US enterprise client expansion</p></div>
+                <div style="background: #F3E8FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-purple-700">E - Execution Track Record</h3><p class="text-sm mt-1">Proven: 30% CAGR growth (organic + inorganic), 2 successful acquisitions (2019 design firm, 2021 Salesforce firm), 7 consecutive quarters sequential growth, margin expansion sustained, client retention strong</p></div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 earnings, strategic reviews</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 4: Four Cylinder Summary -->
+        <div id="modal4" class="modal-overlay" onclick="if(event.target===this)closeModal('modal4')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal4')">&times;</span>
+                <h2 class="modal-section-title">📊 Four Cylinder Summary</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-purple-700">Cylinder 1: Revenue Acceleration</h3><ul class="text-sm mt-2 space-y-1"><li>Q2: ₹125.4 Cr (+27.6% YoY)</li><li>7 quarters sequential growth</li><li>H1: ₹237.3 Cr (+21.4% YoY)</li><li>Target: ₹500+ Cr by FY26 end</li></ul></div>
+                    <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-indigo-700">Cylinder 2: Margin Expansion</h3><ul class="text-sm mt-2 space-y-1"><li>Q2 EBITDA margin: 25.0% (record)</li><li>Q2 PAT margin: 18.0%</li><li>Operating leverage visible</li><li>Target: 25-26% sustainable</li></ul></div>
+                    <div style="background: #F3E8FF; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-purple-700">Cylinder 3: Growth Acceleration</h3><ul class="text-sm mt-2 space-y-1"><li>Revenue CAGR: 30% (3-yr)</li><li>PAT growth: 78.6% YoY (Q2)</li><li>H1 PAT: +126.8% YoY</li><li>Organic + Inorganic mix</li></ul></div>
+                    <div style="background: #C7D2FE; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-blue-700">Cylinder 4: Market Expansion</h3><ul class="text-sm mt-2 space-y-1"><li>US enterprise clients: Growing</li><li>ServiceNow partnerships: Expanding</li><li>AI/automation offerings: New</li><li>Green IT Park: Future growth</li></ul></div>
+                </div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 financial statements</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 5: Peer Comparison -->
+        <div id="modal5" class="modal-overlay" onclick="if(event.target===this)closeModal('modal5')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal5')">&times;</span>
+                <h2 class="modal-section-title">🎯 Peer Comparison</h2>
+                <div style="overflow-x: auto; margin: 1rem 0;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                        <tr style="background: #7c3aed; color: white;"><th style="padding: 0.75rem; border: 1px solid #ddd;">Company</th><th style="padding: 0.75rem; border: 1px solid #ddd;">Market Cap</th><th style="padding: 0.75rem; border: 1px solid #ddd;">P/E</th><th style="padding: 0.75rem; border: 1px solid #ddd;">EBITDA %</th><th style="padding: 0.75rem; border: 1px solid #ddd;">Growth</th></tr>
+                        <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>InfoBeans</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹1,741 Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">37.4x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">25.0%</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;"><strong>+27.6%</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;">TCS</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹15L Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">32.5x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">24.0%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+3-5%</td></tr>
+                        <tr><td style="padding: 0.75rem; border: 1px solid #ddd;">Infosys</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹10.5L Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">28x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">21.0%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+2-4%</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;">HCLTech</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹4.2L Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">26x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">19.5%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+3-6%</td></tr>
+                        <tr><td style="padding: 0.75rem; border: 1px solid #ddd;">Wipro</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹3L Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">24x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">18.0%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+2-3%</td></tr>
+                    </table>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Key Observations</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>✓ Highest Growth:</strong> 27.6% growth vs peers 2-6% (InfoBeans youngest, highest growth)</li>
+                    <li><strong>✓ Highest EBITDA Margin:</strong> 25.0% vs TCS 24%, Infosys 21%, HCL 19.5%, Wipro 18%</li>
+                    <li><strong>✓ Smallest Scale:</strong> ₹1,741 Cr vs TCS ₹15L Cr (100x gap = significant runway)</li>
+                    <li><strong>✓ Unique Niche:</strong> Only player with strong Digital Transformation + Product Engineering combo</li>
+                    <li><strong>⚠ Higher Valuation:</strong> 37.4x PE vs peers 24-32.5x (but justified by growth + margins)</li>
+                    <li><strong>⚠ Liquidity:</strong> Smaller market cap means lower trading liquidity vs large-cap peers</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">NSE/BSE, company reports</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 6: Financial Performance -->
+        <div id="modal6" class="modal-overlay" onclick="if(event.target===this)closeModal('modal6')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal6')">&times;</span>
+                <h2 class="modal-section-title">💰 Financial Performance (Q2 FY26)</h2>
+                <div style="overflow-x: auto; margin: 1rem 0;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                        <tr style="background: #7c3aed; color: white;"><th style="padding: 0.5rem; border: 1px solid #ddd;">Metric (Standalone)</th><th style="padding: 0.5rem; border: 1px solid #ddd;">Q2 FY26</th><th style="padding: 0.5rem; border: 1px solid #ddd;">Q2 FY25</th><th style="padding: 0.5rem; border: 1px solid #ddd;">YoY Growth</th></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">Revenue</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹125.4 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹98.2 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+27.6%</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">EBITDA (PBDIT)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹31.4 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹19.1 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+64.4%</strong></td></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">EBITDA Margin</td><td style="padding: 0.5rem; border: 1px solid #ddd;">25.0%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">19.4%</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+556 bps</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">PAT</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹22.6 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd;">₹12.7 Cr</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+78.6%</strong></td></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">PAT Margin</td><td style="padding: 0.5rem; border: 1px solid #ddd;">18.0%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">12.9%</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+510 bps</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">EPS (₹)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">9.22</td><td style="padding: 0.5rem; border: 1px solid #ddd;">5.16</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+78.5%</strong></td></tr>
+                    </table>
+                </div>
+                <h3 class="font-bold text-lg mt-4">H1 FY26 Performance</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li><strong>Revenue:</strong> ₹237.3 Cr (+21.4% YoY)</li>
+                    <li><strong>EBITDA:</strong> ~₹60 Cr (25.2% margin)</li>
+                    <li><strong>PAT:</strong> ₹45.9 Cr (+126.8% YoY!)</li>
+                    <li><strong>Sequential Q1→Q2:</strong> Revenue +12.1%, Operating profit +35%</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Key Observations</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>✓ Revenue growth 27.6% outpacing most IT peers (vs TCS 3-5%)</li>
+                    <li>✓ Margin expansion 556 bps shows strong operational leverage</li>
+                    <li>✓ PAT growth 78.6% faster than revenue (multiplier effect)</li>
+                    <li>✓ 7 consecutive quarters of sequential revenue growth (consistency)</li>
+                    <li>✓ H1 PAT +126.8% suggests significant bottom-line acceleration</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 results announcement</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 7: Business Segments Detailed -->
+        <div id="modal7" class="modal-overlay" onclick="if(event.target===this)closeModal('modal7')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal7')">&times;</span>
+                <h2 class="modal-section-title">🔧 Business Segments Detailed</h2>
+                <h3 class="font-bold text-lg mt-4">Digital Transformation (60% of Revenue)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Focus Areas:</strong> Enterprise process automation, cloud migration, AI/ML implementation, legacy modernization</li>
+                    <li><strong>Specialization:</strong> ServiceNow consulting (certified partner), Salesforce customization, enterprise application development</li>
+                    <li><strong>Growth Driver:</strong> Enterprise digital spending +12% YoY, automation budgets +15% YoY</li>
+                    <li><strong>Client Profile:</strong> Mid-to-large enterprises (Fortune 500 companies), repeat business model</li>
+                    <li><strong>Margin Profile:</strong> Higher margin work (consulting-led), 26-28% EBITDA typical</li>
+                    <li><strong>Geographic Mix:</strong> 70% US, 30% Europe/India</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Product Engineering (40% of Revenue)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Services:</strong> SaaS product development, design & UX, mobile apps, cloud-native engineering</li>
+                    <li><strong>Acquired Capabilities:</strong> 2019 acquisition of US design firm (UX expertise), 2021 Salesforce consulting firm acquisition</li>
+                    <li><strong>Growth Driver:</strong> SaaS adoption, product-centric enterprises, startup acceleration</li>
+                    <li><strong>Client Profile:</strong> Tech startups, mid-market SaaS companies, product teams at enterprises</li>
+                    <li><strong>Margin Profile:</strong> Lower margin than digital transformation (22-24% EBITDA) but recurring revenue</li>
+                    <li><strong>Differentiation:</strong> End-to-end (strategy → design → development → deployment)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Emerging Offerings</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>AI/Automation Suite:</strong> ChatBots, virtual assistants, RPA implementation</li>
+                    <li><strong>DevOps & Managed Services:</strong> 24/7 managed services, infrastructure automation</li>
+                    <li><strong>Green IT Park (Ecoplex):</strong> New subsidiary for data center/IT infrastructure operations (future high-margin revenue)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Company presentations, earnings call</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 8: Technical Analysis -->
+        <div id="modal8" class="modal-overlay" onclick="if(event.target===this)closeModal('modal8')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal8')">&times;</span>
+                <h2 class="modal-section-title">📈 Technical Analysis</h2>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-center">
+                        <div><p class="text-xs opacity-80">Current Price</p><p class="font-bold">₹644</p></div>
+                        <div><p class="text-xs opacity-80" style="color: #7c3aed;"><strong>52W High</strong></p><p class="font-bold">₹680</p><p class="text-xs text-purple-700">-5.3% from high</p></div>
+                        <div><p class="text-xs opacity-80" style="color: #ef4444;"><strong>52W Low</strong></p><p class="font-bold">₹412</p><p class="text-xs">Up 56% from low</p></div>
+                        <div><p class="text-xs opacity-80">52W Range</p><p class="font-bold">₹268</p><p class="text-xs">65% volatility</p></div>
+                        <div><p class="text-xs opacity-80">YTD Return</p><p class="font-bold text-green-600">+60%+</p><p class="text-xs">Strong rally</p></div>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Support & Resistance Levels</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Immediate Support:</strong> ₹620-630 (recent trading bottom)</li>
+                    <li><strong>Strong Support:</strong> ₹600-610 (psychological level)</li>
+                    <li><strong>Key Support Zone:</strong> ₹550-570 (20-30% correction zone)</li>
+                    <li><strong>Resistance:</strong> ₹660-680 (recent highs)</li>
+                    <li><strong>Major Resistance:</strong> ₹680 (52W high)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Trend Analysis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Long-term:</strong> Strong uptrend (up 56% from 52W low), momentum intact</li>
+                    <li><strong>Medium-term:</strong> Consolidation near highs (₹630-680 range) post-Q2 rally</li>
+                    <li><strong>Short-term:</strong> Post-Q2 earnings rally exhaustion, potential pullback to ₹620</li>
+                    <li><strong>Volume:</strong> Above-average on Q2 announcement, sustaining</li>
+                    <li><strong>RSI:</strong> 60-65 (slightly overbought, room for pullback)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Price Targets</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;">
+                    <tr style="background: #7c3aed; color: white;">
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Timeframe</th>
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Target</th>
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Upside/Downside</th>
+                    </tr>
+                    <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>3-6 Months</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹700-750</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;">+9-16%</td></tr>
+                    <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>6-12 Months</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹780-820</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;">+21-27%</td></tr>
+                    <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>12-18 Months</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹850-950</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;">+32-47%</td></tr>
+                </table>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">NSE data, TradingView chart</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 9: News & Catalysts -->
+        <div id="modal9" class="modal-overlay" onclick="if(event.target===this)closeModal('modal9')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal9')">&times;</span>
+                <h2 class="modal-section-title">📰 News & Future Catalysts</h2>
+                <h3 class="font-bold text-lg mt-4">Recent Major Developments (Dec 2025)</h3>
+                <div style="background: #DDD6FE; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">Ecoplex Infra Subsidiary Established (Oct 2025)</p>
+                    <p class="text-xs">New subsidiary for Green IT Park development in Indore. Major infrastructure play opening high-margin recurring revenue stream (data center operations, colocation services)</p>
+                </div>
+                <div style="background: #E0E7FF; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">ESOP Amendment Board Approved (Oct 2025)</p>
+                    <p class="text-xs">Employee Stock Option Plan expansion approved. Employee retention mechanism, alignment with growth strategy</p>
+                </div>
+                <div style="background: #F3E8FF; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">Q2 Strong Results (+27.6% Growth, +78.6% PAT)</p>
+                    <p class="text-xs">Stock rallied 10% on earnings beat. Market recognizing strong operational execution and niche positioning</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Short-Term Catalysts (3-6 Months)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Q3 FY26 Results (Jan 2026):</strong> Expected continued growth momentum</li>
+                    <li><strong>Ecoplex IT Park Development:</strong> First phase announcements (revenue ramp visibility)</li>
+                    <li><strong>New Service Launches:</strong> AI/automation, expanded DevOps offerings</li>
+                    <li><strong>Client Wins:</strong> New US enterprise customers, expansion within existing accounts</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Long-Term Opportunities (12-24 Months)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Green IT Park Revenue:</strong> Data center/colocation services (25%+ EBITDA margin recurring revenue)</li>
+                    <li><strong>Scale to ₹1,000 Cr Revenue:</strong> Organic growth + potential bolt-on acquisitions</li>
+                    <li><strong>ServiceNow Partnership Expansion:</strong> Deepening expertise, more implementation projects</li>
+                    <li><strong>AI/Automation Portfolio Growth:</strong> ChatBot, RPA, intelligent automation becoming 20%+ of revenue</li>
+                    <li><strong>Margin Expansion Path:</strong> 25% → 26-27% EBITDA as business scales and high-margin Ecoplex ramps</li>
+                    <li><strong>Strategic M&A:</strong> Potential acquisition of adjacent digital transformation players (expand service breadth)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Company announcements, earnings call</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 10: Conference Call Insights -->
+        <div id="modal10" class="modal-overlay" onclick="if(event.target===this)closeModal('modal10')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal10')">&times;</span>
+                <h2 class="modal-section-title">🎤 Conference Call Insights (Q2 FY26 - Oct 28, 2025)</h2>
+                <h3 class="font-bold text-lg mt-4">Management Guidance & Commentary</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Revenue Guidance:</strong> Mid-to-high teens growth (15-18% CAGR) maintained</li>
+                    <li><strong>Margin Outlook:</strong> 24-25% EBITDA margin as new normal (vs peak 25% in Q2)</li>
+                    <li><strong>Capex/Ecoplex:</strong> Moderate capex on Green IT Park, phased investment over 3-4 years</li>
+                    <li><strong>US Client Base:</strong> 70% concentration sustainable, diversification ongoing (Europe, India)</li>
+                    <li><strong>AI/Automation:</strong> Growing portfolio showing strong client traction, margin accretion expected</li>
+                    <li><strong>ServiceNow Focus:</strong> Continuing to deepen partnership, expanding into advanced offerings</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Key Management Quotes</h3>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm italic">"We delivered another strong quarter with 27.6% revenue growth and record operating margins of 25%. This reflects the strong demand for digital transformation and our focused execution strategy." - Management</p>
+                    <p class="text-sm italic mt-2">"We continue to see robust demand from existing clients and are expanding into new enterprise accounts. Our AI/automation and ServiceNow expertise are key growth drivers."</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Strategic Priorities</h3>
+                <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>1. Sustained Growth at 15-18% CAGR:</strong> Organic growth from new client acquisition, account expansion, new service launches</p>
+                </div>
+                <div style="background: #F3E8FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>2. Margin Expansion to 25%+:</strong> Operating leverage from scale, high-margin AI/automation work, Ecoplex IT Park contribution</p>
+                </div>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>3. Client Diversification:</strong> Reducing US concentration, expanding in Europe (Germany, UK, Netherlands), India onshore focus</p>
+                </div>
+                <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>4. Strategic Investments:</strong> Ecoplex Green IT Park (infrastructure play), ESOP expansion (talent retention), potential M&A</p>
+                </div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Q2 FY26 earnings call</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 11: Forensic Analysis -->
+        <div id="modal11" class="modal-overlay" onclick="if(event.target===this)closeModal('modal11')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal11')">&times;</span>
+                <h2 class="modal-section-title">🔍 Forensic Analysis</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                    <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-purple-700">1. Revenue Quality: 8/10</h3>
+                        <p class="text-sm mt-2">✓ Organic growth 27.6% (strong demand)</p>
+                        <p class="text-sm">✓ 70% US revenue (concentration risk)</p>
+                        <p class="text-sm">✓ Repeat/sticky clients (70% from existing accounts)</p>
+                        <p class="text-sm">⚠ Concentration in ServiceNow/Salesforce (clients reliant on these platforms)</p>
+                    </div>
+                    <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-indigo-700">2. Profitability: 9/10</h3>
+                        <p class="text-sm mt-2">✓ 25% EBITDA (best-in-class small-cap)</p>
+                        <p class="text-sm">✓ 18% PAT margin (strong bottom-line)</p>
+                        <p class="text-sm">✓ Margin expansion visible (+556 bps YoY)</p>
+                        <p class="text-sm">✓ Operating leverage showing up</p>
+                    </div>
+                    <div style="background: #F3E8FF; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-purple-700">3. Balance Sheet: 8/10</h3>
+                        <p class="text-sm mt-2">✓ Strong FCF generation (services model)</p>
+                        <p class="text-sm">✓ Minimal debt (asset-light business)</p>
+                        <p class="text-sm">✓ Capacity to invest in Ecoplex</p>
+                        <p class="text-sm">⚠ Ecoplex capex impact on FCF (manage carefully)</p>
+                    </div>
+                    <div style="background: #C7D2FE; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-blue-700">4. Execution: 9/10</h3>
+                        <p class="text-sm mt-2">✓ 7 consecutive quarters sequential growth</p>
+                        <p class="text-sm">✓ 30% CAGR sustainable (organic)</p>
+                        <p class="text-sm">✓ 2 successful acquisitions (proof of M&A capability)</p>
+                        <p class="text-sm">✓ Management credibility high</p>
+                    </div>
+                </div>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="font-bold text-purple-700">Overall Risk Score: 3/10 (LOW RISK)</p>
+                    <p class="text-sm mt-1">Quality niche player with strong execution, but US concentration and small-cap liquidity risks warrant monitoring</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Key Strengths</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>✓ Unique niche: Digital Transformation + Product Engineering (rare combo)</li>
+                    <li>✓ 27.6% growth with 25% EBITDA margin (best-in-class profitability at growth rates)</li>
+                    <li>✓ Sticky customer base: Repeat business, account expansion</li>
+                    <li>✓ Secular tailwinds: Digital transformation, AI/automation, cloud migration</li>
+                    <li>✓ 7 consecutive quarters sequential growth (consistent execution)</li>
+                    <li>✓ Ecoplex IT Park: Future high-margin recurring revenue stream</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Potential Concerns</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>⚠ High valuation (37.4x PE) requires consistent 20%+ growth</li>
+                    <li>⚠ US concentration (70% revenue) = geo concentration risk</li>
+                    <li>⚠ Small-cap liquidity (₹1,741 Cr) = volatility, limited institutional access</li>
+                    <li>⚠ Ecoplex capex impact on near-term FCF (manage capex pacing)</li>
+                    <li>⚠ Competition from larger IT consultancies offering digital transformation</li>
+                    <li>⚠ Tech talent cost inflation (offshore model threatened by wage pressure)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Financial analysis, operational review</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 12: Valuation & Recommendation -->
+        <div id="modal12" class="modal-overlay" onclick="if(event.target===this)closeModal('modal12')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal12')">&times;</span>
+                <h2 class="modal-section-title">💎 Valuation & Recommendation</h2>
+                <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; border: 2px solid #4f46e5; margin: 1rem 0;">
+                    <h4 style="font-weight: 700; font-size: 1.2rem; color: #4f46e5; text-align: center;">RECOMMENDATION: HOLD/BUY ON DIPS</h4>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p style="font-size: 0.9rem;"><strong>Current Price:</strong> ₹644</p>
+                        <p style="font-size: 0.9rem;"><strong>Buy Zone:</strong> ₹580-620 (10-15% correction for entry)</p>
+                        <p style="font-size: 0.9rem;"><strong>Target (12-18m):</strong> ₹800-900</p>
+                        <p style="font-size: 0.9rem;"><strong>Upside:</strong> 24-40% (from ₹644)</p>
+                        <p style="font-size: 0.9rem;"><strong>Stop Loss:</strong> ₹520 (below support)</p>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Valuation Analysis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Current PE:</strong> 37.4x (appears expensive but justified by 27.6% growth)</li>
+                    <li><strong>PEG Ratio:</strong> ~1.39 (37.4 PE / 27% growth = attractive for quality growth)</li>
+                    <li><strong>EV/EBITDA:</strong> ~27.5x (vs TCS 21x, Infosys 18x - premium to peers justified)</li>
+                    <li><strong>FY26E EPS:</strong> ₹37-40 (annualized) → Fair value ₹750-850 (using 20-22x multiple)</li>
+                    <li><strong>FY27E EPS:</strong> ₹50+ → Fair value ₹850-1,000 (using 18-20x multiple as company scales)</li>
+                    <li><strong>Growth Premium:</strong> Justified by: 27.6% growth, 25% EBITDA margin, niche positioning, Ecoplex upside</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Investment Thesis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li>✓ <strong>Niche Market Leader:</strong> Only player with strong Digital Transformation + Product Engineering combo</li>
+                    <li>✓ <strong>Superior Growth & Margins:</strong> 27.6% growth with 25% EBITDA (best-in-class among small-caps)</li>
+                    <li>✓ <strong>Secular Tailwinds:</strong> Digital transformation (enterprise spending +12%), AI/automation adoption, cloud migration</li>
+                    <li>✓ <strong>Sticky Customer Base:</strong> 70% revenue from repeat customers, account expansion potential</li>
+                    <li>✓ <strong>Future Growth Catalyst:</strong> Ecoplex Green IT Park (infrastructure play, 25%+ margin recurring revenue)</li>
+                    <li>✓ <strong>Proven Execution:</strong> 7 consecutive quarters sequential growth, 30% CAGR track record, 2 successful acquisitions</li>
+                    <li>⚠ <strong>High Valuation:</strong> 37.4x requires consistent 20%+ growth (near-term slowdown risk = downside)</li>
+                    <li>⚠ <strong>Small-Cap Risk:</strong> ₹1,741 Cr market cap = liquidity, volatility, lower institutional coverage</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Scenario Analysis</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                    <div style="background: #FCA5A5; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-red-700">Bear Case</p>
+                        <p class="text-lg font-bold mt-1">₹500-550</p>
+                        <p class="text-xs mt-1">Growth slowdown, US recession, large competitor enters niche</p>
+                        <p class="text-xs mt-1"><strong>Downside: -22-28%</strong></p>
+                    </div>
+                    <div style="background: #E0E7FF; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-indigo-700">Base Case</p>
+                        <p class="text-lg font-bold mt-1">₹800-900</p>
+                        <p class="text-xs mt-1">15-20% growth sustained, Ecoplex ramps, margins 25%</p>
+                        <p class="text-xs mt-1"><strong>Upside: +24-40%</strong></p>
+                    </div>
+                    <div style="background: #BBF7D0; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-green-700">Bull Case</p>
+                        <p class="text-lg font-bold mt-1">₹1,050-1,200</p>
+                        <p class="text-xs mt-1">20%+ growth continued, Ecoplex adds 30% EBITDA, acquisition</p>
+                        <p class="text-xs mt-1"><strong>Upside: +63-86%</strong></p>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Investment Strategy</h3>
+                <div style="background: #DDD6FE; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>For Existing Investors:</strong> HOLD for 12+ months. Fundamental thesis strong. Allow Ecoplex to mature, revenue to scale. Accumulate on dips.</p>
+                    <p class="text-sm mt-2"><strong>For New Investors:</strong> WAIT for dip to ₹580-620 zone (10-15% correction). Enter in tranches (avoid catching falling knife). Current ₹644 after 60% YTD rally = wait for better entry.</p>
+                    <p class="text-sm mt-2"><strong>Why This Strategy:</strong> Company growth real (27.6%), margins strong (25%), catalysts clear (Ecoplex, client expansion). But valuation at 37.4x PE stretched. Better entry on any pullback.</p>
+                    <p class="text-sm mt-2"><strong>Time Horizon:</strong> 18-24 months minimum. Allow Ecoplex to contribute, Ebit margin expand, growth to scale. Small-cap requires patience.</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Risk Factors to Monitor</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>Quarterly growth rates (monitor 20%+ growth continues)</li>
+                    <li>US economic slowdown (70% revenue concentration risk)</li>
+                    <li>Competitive intensity (large IT consultancies entering niche)</li>
+                    <li>Ecoplex capex execution (timeline, cost overruns)</li>
+                    <li>Client concentration (top clients % of revenue)</li>
+                    <li>Talent cost inflation (offshore delivery model pressure)</li>
+                    <li>Margin sustainability (25% is record, watch for normalization)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Valuation models, peer analysis, strategic review</div></div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 3rem; padding: 2rem 0; color: #999; font-size: 0.9rem;">
+        <p>&copy; 2025 InfoBeans Technologies Limited - Investment Research Report</p>
+        <p>Generated by AI-Powered Analysis | For informational purposes only</p>
+        <p>Please verify all information and consult with a qualified financial advisor before investing</p>
+    </footer>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>
